@@ -12,6 +12,7 @@ mod error;
 mod event;
 mod gzip;
 mod identity;
+pub mod in_app;
 mod launch;
 mod outcome;
 mod queue_schema;

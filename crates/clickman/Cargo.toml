@@ -9,6 +9,11 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+serde.workspace = true
+reqwest = { workspace = true, features = ["stream"] }
+tokio = { workspace = true, features = ["rt", "time", "sync", "macros"] }
+eventsource-stream = "0.2"
+futures-util = "0.3"
 clickman-event.workspace = true
 fastrand = "2"
 flate2.workspace = true

@@ -144,3 +144,11 @@ Swift and Kotlin clients implement the same contract.
 ## License
 
 [MIT](LICENSE).
+
+## Account messages
+
+`clickman::in_app::Subscription::start` takes a Tokio runtime handle, the full host releases URL, the signed-in account identity, its session token, and a persistent private SQLite path. The callback receives one `Delivery` at a time. Move the delivery to the UI, verify the active session and call `shown()` after the message appears in a visible frame. Dropping an unshown delivery leaves it available for replay. Drop the subscription on sign-out, then create a new one with the next account's credentials. Lost acknowledgements are retried across reconnects and process restarts.
+
+Use HTTPS for a remote host. HTTP is supported on loopback for local integration tests. The host-provided app session is independent of the public source write key and of analytics consent.
+
+In-app messages expose `Message::presentation` and optional rendered `Message::html`. A `Presentation::Modal` stays in the window until dismissed; `Presentation::Notification` uses the host's notification surface. Missing or unrecognized presentation values resolve to Notification. Use `text` for accessibility and as a fallback when rich content cannot be rendered. Render HTML offline with scripts disabled. Both presentations follow the existing `Delivery::shown()` receipt contract. Pass an immutable account ID when opening a subscription. The SDK reconnects after the server rotates an idle session and backs off on failed connections.
